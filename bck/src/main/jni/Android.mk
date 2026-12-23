@@ -58,6 +58,9 @@ LOCAL_SRC_FILES := \
 				Lib3D/ZScene.cpp \
 				Lib3D/jni_ZScene.cpp \
 
+# The default system C++ runtime has no sized operator delete.
+LOCAL_CPPFLAGS := -fno-sized-deallocation
+
 LOCAL_LDLIBS := -lGLESv1_CM -ldl -llog
 
 include $(BUILD_SHARED_LIBRARY)

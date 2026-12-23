@@ -1,36 +1,45 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
-    compileSdkVersion 28
-    buildToolsVersion "29.0.2"
+    namespace = 'com.zerracsoft.bck'
+    compileSdk = 36
+    ndkVersion = '29.0.14206865'
 
+    // No Kotlin sources here, and the plugin's built-in Kotlin can't target Java 25.
+    enableKotlin = false
 
     defaultConfig {
-        applicationId "com.zerracsoft.bck"
-        minSdkVersion 5
-        targetSdkVersion 28
-
-        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
-
+        applicationId = 'com.zerracsoft.bck'
+        minSdk = 23
+        targetSdk = 28
 
         ndk {
-            moduleName "BCK"
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
         }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
     }
 
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
         }
+    }
+
+    lint {
+        // targetSdk is still 28; Google Play needs a higher one before the next store release.
+        disable 'ExpiredTargetSdkVersion'
     }
 
     externalNativeBuild {
         ndkBuild {
-            path "src/main/jni/Android.mk"
+            path = file('src/main/jni/Android.mk')
         }
     }
 }
-
-
-
